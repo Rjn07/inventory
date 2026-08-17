@@ -1,0 +1,4608 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sambhav BOS — Business Operating System</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --bg:#f5f7fb;
+    --sidebar:#0f172a;
+    --sidebar2:#111c31;
+    --primary:#2563eb;
+    --primary-dark:#1d4ed8;
+    --text:#172033;
+    --muted:#64748b;
+    --border:#e5eaf0;
+    --white:#fff;
+    --green:#16a34a;
+    --green-bg:#dcfce7;
+    --red:#dc2626;
+    --red-bg:#fee2e2;
+    --amber:#d97706;
+    --amber-bg:#fef3c7;
+    --blue-bg:#dbeafe;
+    --purple:#7c3aed;
+    --purple-bg:#ede9fe;
+    --shadow:0 5px 20px rgba(15,23,42,.05);
+}
+
+body{
+    font-family:Inter,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* ================= APP ================= */
+
+.app{
+    display:flex;
+    min-height:100vh;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+    width:260px;
+    background:var(--sidebar);
+    color:#fff;
+    padding:20px 14px;
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    overflow-y:auto;
+    z-index:50;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:6px 10px 20px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo-mark{
+    width:40px;
+    height:40px;
+    border-radius:10px;
+    background:linear-gradient(135deg,#2563eb,#4f46e5);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:900;
+    font-size:18px;
+}
+
+.logo h2{
+    font-size:17px;
+}
+
+.logo small{
+    display:block;
+    margin-top:3px;
+    color:#94a3b8;
+    font-size:10px;
+}
+
+.section-title{
+    color:#64748b;
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    padding:20px 11px 7px;
+}
+
+.nav-btn{
+    width:100%;
+    border:0;
+    background:transparent;
+    color:#cbd5e1;
+    text-align:left;
+    padding:10px 11px;
+    border-radius:8px;
+    margin:2px 0;
+    cursor:pointer;
+    font-size:13px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    transition:.2s;
+}
+
+.nav-btn:hover,
+.nav-btn.active{
+    background:#1e293b;
+    color:#fff;
+}
+
+.nav-icon{
+    width:21px;
+    text-align:center;
+    font-size:14px;
+}
+
+.nav-badge{
+    margin-left:auto;
+    background:#ef4444;
+    color:#fff;
+    font-size:9px;
+    border-radius:20px;
+    padding:3px 6px;
+}
+
+.nav-badge.blue{
+    background:#2563eb;
+}
+
+/* ================= MAIN ================= */
+
+.main{
+    margin-left:260px;
+    width:calc(100% - 260px);
+    min-height:100vh;
+}
+
+/* ================= TOPBAR ================= */
+
+.topbar{
+    height:70px;
+    background:#fff;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 28px;
+    position:sticky;
+    top:0;
+    z-index:40;
+}
+
+.search-box{
+    width:370px;
+    height:39px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:0 12px;
+    color:#94a3b8;
+}
+
+.search-box input{
+    border:0;
+    outline:0;
+    width:100%;
+    font-size:12px;
+}
+
+.top-right{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.notification{
+    position:relative;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.notification-dot{
+    position:absolute;
+    right:-2px;
+    top:-2px;
+    width:7px;
+    height:7px;
+    background:#ef4444;
+    border-radius:50%;
+}
+
+.user{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.avatar{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    background:#dbeafe;
+    color:#1d4ed8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    font-weight:800;
+}
+
+.user strong{
+    font-size:12px;
+}
+
+.user small{
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-top:2px;
+}
+
+/* ================= CONTENT ================= */
+
+.content{
+    padding:28px;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+.page-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:23px;
+}
+
+.page-head h1{
+    font-size:24px;
+}
+
+.page-head p{
+    margin-top:5px;
+    color:var(--muted);
+    font-size:12px;
+}
+
+.actions{
+    display:flex;
+    gap:9px;
+}
+
+.btn{
+    border:0;
+    border-radius:7px;
+    padding:10px 15px;
+    cursor:pointer;
+    font-size:12px;
+    font-weight:700;
+}
+
+.btn.primary{
+    background:var(--primary);
+    color:white;
+}
+
+.btn.primary:hover{
+    background:var(--primary-dark);
+}
+
+.btn.secondary{
+    background:#fff;
+    color:#334155;
+    border:1px solid var(--border);
+}
+
+.btn.danger{
+    background:var(--red);
+    color:#fff;
+}
+
+/* ================= CARDS ================= */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:19px;
+}
+
+.card{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px;
+    box-shadow:var(--shadow);
+}
+
+.label{
+    font-size:11px;
+    color:var(--muted);
+}
+
+.value{
+    font-size:24px;
+    font-weight:800;
+    margin-top:7px;
+}
+
+.change{
+    margin-top:6px;
+    font-size:10px;
+}
+
+.good{
+    color:var(--green);
+}
+
+.danger-text{
+    color:var(--red);
+}
+
+.warning-text{
+    color:var(--amber);
+}
+
+.card-icon{
+    width:34px;
+    height:34px;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    float:right;
+}
+
+.icon-blue{
+    background:var(--blue-bg);
+    color:#1d4ed8;
+}
+
+.icon-green{
+    background:var(--green-bg);
+    color:#166534;
+}
+
+.icon-red{
+    background:var(--red-bg);
+    color:#991b1b;
+}
+
+.icon-amber{
+    background:var(--amber-bg);
+    color:#92400e;
+}
+
+/* ================= GRIDS ================= */
+
+.grid-2{
+    display:grid;
+    grid-template-columns:1.45fr 1fr;
+    gap:18px;
+    margin-bottom:18px;
+}
+
+.grid-3{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-bottom:18px;
+}
+
+.panel{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px;
+    margin-bottom:18px;
+    box-shadow:var(--shadow);
+}
+
+.panel-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.panel-head h2{
+    font-size:15px;
+}
+
+.panel-head span{
+    color:var(--primary);
+    font-size:11px;
+    cursor:pointer;
+}
+
+/* ================= DIGITAL BRAIN ================= */
+
+.brain{
+    background:linear-gradient(135deg,#111827,#1e3a8a);
+    color:#fff;
+    border:none;
+    overflow:hidden;
+    position:relative;
+}
+
+.brain:after{
+    content:"";
+    position:absolute;
+    width:220px;
+    height:220px;
+    right:-100px;
+    top:-100px;
+    border-radius:50%;
+    background:rgba(96,165,250,.08);
+}
+
+.brain-top{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.brain-icon{
+    width:43px;
+    height:43px;
+    background:rgba(255,255,255,.1);
+    border-radius:12px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:21px;
+}
+
+.brain-title h2{
+    font-size:16px;
+}
+
+.brain-title small{
+    color:#a8b5ca;
+    font-size:10px;
+}
+
+.brain-status{
+    margin-left:auto;
+    background:rgba(34,197,94,.14);
+    color:#86efac;
+    padding:5px 8px;
+    border-radius:20px;
+    font-size:9px;
+}
+
+.brain-message{
+    margin:20px 0 15px;
+    font-size:12px;
+    color:#dbe4f2;
+    line-height:1.7;
+}
+
+.recommendation{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:9px;
+    padding:14px;
+}
+
+.recommendation-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.recommendation-header strong{
+    font-size:12px;
+}
+
+.ai-tag{
+    background:#312e81;
+    color:#c7d2fe;
+    padding:4px 7px;
+    border-radius:20px;
+    font-size:8px;
+}
+
+.recommendation p{
+    color:#cbd5e1;
+    font-size:11px;
+    line-height:1.6;
+    margin-top:9px;
+}
+
+.confidence{
+    margin-top:12px;
+}
+
+.confidence-top{
+    display:flex;
+    justify-content:space-between;
+    font-size:9px;
+    color:#aebbd3;
+}
+
+.confidence-bar{
+    height:5px;
+    background:#334155;
+    border-radius:5px;
+    margin-top:5px;
+}
+
+.confidence-fill{
+    height:100%;
+    width:86%;
+    background:#60a5fa;
+    border-radius:5px;
+}
+
+/* ================= TABLE ================= */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:12px;
+}
+
+th{
+    text-align:left;
+    padding:10px 9px;
+    color:#64748b;
+    font-size:9px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    background:#fafbfc;
+    border-bottom:1px solid var(--border);
+}
+
+td{
+    padding:12px 9px;
+    border-bottom:1px solid #edf0f4;
+}
+
+tr:hover td{
+    background:#fafcff;
+}
+
+.badge{
+    display:inline-block;
+    padding:4px 8px;
+    border-radius:999px;
+    font-size:9px;
+    font-weight:700;
+}
+
+.badge.green{
+    background:var(--green-bg);
+    color:#166534;
+}
+
+.badge.red{
+    background:var(--red-bg);
+    color:#991b1b;
+}
+
+.badge.amber{
+    background:var(--amber-bg);
+    color:#92400e;
+}
+
+.badge.blue{
+    background:var(--blue-bg);
+    color:#1d4ed8;
+}
+
+.badge.purple{
+    background:var(--purple-bg);
+    color:#6d28d9;
+}
+
+/* ================= ALERTS ================= */
+
+.alert{
+    padding:11px;
+    border-radius:8px;
+    background:#fff7ed;
+    border:1px solid #fed7aa;
+    margin-bottom:9px;
+    font-size:11px;
+}
+
+.alert strong{
+    display:block;
+    margin-bottom:3px;
+}
+
+.alert p{
+    color:#64748b;
+}
+
+/* ================= CHART ================= */
+
+.chart{
+    height:185px;
+    display:flex;
+    align-items:flex-end;
+    gap:11px;
+    padding:10px 5px 20px;
+}
+
+.bar-wrap{
+    flex:1;
+    height:100%;
+    display:flex;
+    align-items:flex-end;
+    position:relative;
+}
+
+.bar{
+    width:100%;
+    background:#dbeafe;
+    border-radius:5px 5px 0 0;
+}
+
+.bar.current{
+    background:#2563eb;
+}
+
+.bar-label{
+    position:absolute;
+    bottom:-18px;
+    width:100%;
+    text-align:center;
+    color:#64748b;
+    font-size:9px;
+}
+
+/* ================= PIPELINE ================= */
+
+.pipeline{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.stage{
+    flex:1;
+    text-align:center;
+}
+
+.stage-number{
+    font-size:20px;
+    font-weight:800;
+}
+
+.stage-name{
+    font-size:9px;
+    color:#64748b;
+    margin-top:3px;
+}
+
+.stage-line{
+    height:4px;
+    background:#dbeafe;
+    border-radius:5px;
+    margin-top:8px;
+}
+
+.stage.active .stage-line{
+    background:#2563eb;
+}
+
+/* ================= FORMS ================= */
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+}
+
+.field label{
+    display:block;
+    font-size:11px;
+    font-weight:700;
+    color:#475569;
+    margin-bottom:5px;
+}
+
+.field input,
+.field select,
+.field textarea{
+    width:100%;
+    padding:10px;
+    border:1px solid #cbd5e1;
+    border-radius:7px;
+    outline:none;
+    font-size:12px;
+}
+
+.field textarea{
+    resize:vertical;
+    min-height:80px;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus{
+    border-color:#2563eb;
+}
+
+/* ================= SEARCH ================= */
+
+.table-search{
+    width:100%;
+    padding:11px;
+    border:1px solid #cbd5e1;
+    border-radius:7px;
+    margin-bottom:14px;
+    outline:none;
+}
+
+/* ================= MODAL ================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,.58);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:100;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    background:#fff;
+    width:min(920px,100%);
+    max-height:90vh;
+    overflow:auto;
+    border-radius:14px;
+    padding:24px;
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:20px;
+}
+
+.modal-header h2{
+    font-size:18px;
+}
+
+.modal-header p{
+    color:#64748b;
+    font-size:11px;
+    margin-top:4px;
+}
+
+.close{
+    border:0;
+    background:#f1f5f9;
+    border-radius:7px;
+    padding:7px 10px;
+    cursor:pointer;
+}
+
+.modal-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:9px;
+    margin-top:20px;
+}
+
+/* ================= BRAIN PAGE ================= */
+
+.brain-grid{
+    display:grid;
+    grid-template-columns:1.4fr .8fr;
+    gap:18px;
+}
+
+.brain-chat{
+    height:430px;
+    display:flex;
+    flex-direction:column;
+}
+
+.chat-body{
+    flex:1;
+    overflow:auto;
+    padding:10px 0;
+}
+
+.message{
+    max-width:80%;
+    padding:11px 13px;
+    border-radius:10px;
+    margin-bottom:10px;
+    font-size:11px;
+    line-height:1.6;
+}
+
+.message.ai{
+    background:#f1f5f9;
+}
+
+.message.user{
+    margin-left:auto;
+    background:#2563eb;
+    color:#fff;
+}
+
+.chat-input{
+    display:flex;
+    gap:8px;
+    border-top:1px solid var(--border);
+    padding-top:12px;
+}
+
+.chat-input input{
+    flex:1;
+    border:1px solid #cbd5e1;
+    border-radius:7px;
+    padding:10px;
+    outline:none;
+}
+
+/* ================= MINI METRICS ================= */
+
+.mini-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.mini{
+    border:1px solid #e2e8f0;
+    border-radius:9px;
+    padding:13px;
+}
+
+.mini span{
+    color:#64748b;
+    font-size:10px;
+}
+
+.mini strong{
+    display:block;
+    font-size:19px;
+    margin-top:5px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1100px){
+
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .grid-2,
+    .brain-grid{
+        grid-template-columns:1fr;
+    }
+
+    .grid-3{
+        grid-template-columns:1fr;
+    }
+
+    .form-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:750px){
+
+    .sidebar{
+        width:70px;
+    }
+
+    .logo h2,
+    .logo small,
+    .section-title,
+    .nav-btn span:not(.nav-icon),
+    .nav-badge{
+        display:none;
+    }
+
+    .logo{
+        justify-content:center;
+    }
+
+    .nav-btn{
+        justify-content:center;
+    }
+
+    .main{
+        margin-left:70px;
+        width:calc(100% - 70px);
+    }
+
+    .content{
+        padding:18px;
+    }
+
+    .topbar{
+        padding:0 18px;
+    }
+
+    .search-box{
+        width:220px;
+    }
+}
+
+@media(max-width:600px){
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .search-box{
+        width:150px;
+    }
+
+    .user div:last-child{
+        display:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- =========================================================
+                         SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-mark">
+            S
+        </div>
+
+        <div>
+            <h2>Sambhav BOS</h2>
+            <small>Business Operating System</small>
+        </div>
+
+    </div>
+
+
+    <div class="section-title">
+        Command Center
+    </div>
+
+    <button class="nav-btn active"
+            onclick="showPage('dashboard',this)">
+        <span class="nav-icon">⌂</span>
+        <span>Overview</span>
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('brain',this)">
+        <span class="nav-icon">✦</span>
+        <span>Digital Brain</span>
+        <span class="nav-badge blue">AI</span>
+    </button>
+
+
+    <div class="section-title">
+        Business Flow
+    </div>
+
+    <button class="nav-btn"
+            onclick="showPage('market',this)">
+        <span class="nav-icon">◈</span>
+        <span>Market Intelligence</span>
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('customers',this)">
+        <span class="nav-icon">♙</span>
+        <span>Customers</span>
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('enquiries',this)">
+        <span class="nav-icon">↗</span>
+        <span>Enquiries</span>
+        <span class="nav-badge">12</span>
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('pricing',this)">
+        <span class="nav-icon">₹</span>
+        <span>Pricing & Margin</span>
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('credit',this)">
+        <span class="nav-icon">✓</span>
+        <span>Credit & Risk</span>
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('orders',this)">
+        <span class="nav-icon">▣</span>
+        <span>Orders</span>
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('procurement',this)">
+        <span class="nav-icon">⇄</span>
+        <span>Procurement</span>
+    </button>
+
+
+    <div class="section-title">
+        Operations
+    </div>
+
+    <button class="nav-btn"
+            onclick="showPage('stock',this)">
+        <span class="nav-icon">▤</span>
+        <span>WB1 Stock Control</span>
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('lots',this)">
+        <span class="nav-icon">◫</span>
+        <span>Lots / Plates</span>
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('transactions',this)">
+        <span class="nav-icon">⇄</span>
+        <span>Transactions</span>
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('exceptions',this)">
+        <span class="nav-icon">⚠</span>
+        <span>Exceptions</span>
+        <span class="nav-badge">83</span>
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('reconciliation',this)">
+        <span class="nav-icon">✓</span>
+        <span>Reconciliation</span>
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('audit',this)">
+        <span class="nav-icon">◌</span>
+        <span>Audit Log</span>
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('dispatch',this)">
+        <span class="nav-icon">▸</span>
+        <span>Dispatch</span>
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('cash',this)">
+        <span class="nav-icon">₹</span>
+        <span>Cash & Collections</span>
+    </button>
+
+
+    <div class="section-title">
+        System
+    </div>
+
+    <button class="nav-btn"
+            onclick="showPage('reports',this)">
+        <span class="nav-icon">▦</span>
+        <span>Reports</span>
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('settings',this)">
+        <span class="nav-icon">⚙</span>
+        <span>Settings</span>
+    </button>
+
+</aside>
+
+
+<!-- =========================================================
+                          MAIN
+========================================================= -->
+
+<main class="main">
+
+<!-- TOPBAR -->
+
+<header class="topbar">
+
+    <div class="search-box">
+        🔍
+        <input
+            id="globalSearch"
+            placeholder="Ask the BOS anything..."
+            onkeydown="globalSearch(event)"
+        >
+    </div>
+
+    <div class="top-right">
+
+        <div class="notification">
+            🔔
+            <span class="notification-dot"></span>
+        </div>
+
+        <div class="user">
+
+            <div class="avatar">
+                SK
+            </div>
+
+            <div>
+                <strong>Sagar Kumar</strong>
+                <small>Administrator</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<section class="content">
+
+
+<!-- =========================================================
+                         DASHBOARD
+========================================================= -->
+
+<section id="dashboard" class="page active">
+
+    <div class="page-head">
+
+        <div>
+            <h1>Business Overview</h1>
+
+            <p>
+                Monday, 17 August 2026 ·
+                Sambhav Business Operating System
+            </p>
+        </div>
+
+        <div class="actions">
+
+            <button class="btn secondary"
+                    onclick="exportData()">
+                Export
+            </button>
+
+            <button class="btn primary"
+                    onclick="openModal('entryModal')">
+                + New Entry
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- KPI -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="card-icon icon-blue">
+                ₹
+            </div>
+
+            <div class="label">
+                Revenue This Month
+            </div>
+
+            <div class="value">
+                ₹2.84 Cr
+            </div>
+
+            <div class="change good">
+                ↑ 12.4% vs last month
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon icon-green">
+                %
+            </div>
+
+            <div class="label">
+                Gross Margin
+            </div>
+
+            <div class="value">
+                8.7%
+            </div>
+
+            <div class="change good">
+                ↑ 0.8% above target
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon icon-amber">
+                ▤
+            </div>
+
+            <div class="label">
+                Current Stock
+            </div>
+
+            <div class="value">
+                2,060,891 kg
+            </div>
+
+            <div class="change warning-text">
+                ₹6.42 Cr stock value
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon icon-red">
+                ₹
+            </div>
+
+            <div class="label">
+                Receivables
+            </div>
+
+            <div class="value">
+                ₹3.18 Cr
+            </div>
+
+            <div class="change danger-text">
+                ₹62L overdue
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BRAIN + REVENUE -->
+
+    <div class="grid-2">
+
+        <div class="panel brain">
+
+            <div class="brain-top">
+
+                <div class="brain-icon">
+                    ✦
+                </div>
+
+                <div class="brain-title">
+
+                    <h2>
+                        Digital Brain
+                    </h2>
+
+                    <small>
+                        Business intelligence & decision support
+                    </small>
+
+                </div>
+
+                <div class="brain-status">
+                    ● ONLINE
+                </div>
+
+            </div>
+
+
+            <div class="brain-message">
+
+                Good morning. I found
+                <strong>4 items</strong>
+                requiring attention across your business.
+
+            </div>
+
+
+            <div class="recommendation">
+
+                <div class="recommendation-header">
+
+                    <strong>
+                        ⚠ Stock Recommendation
+                    </strong>
+
+                    <span class="ai-tag">
+                        RECOMMENDATION
+                    </span>
+
+                </div>
+
+                <p>
+
+                    GR 11 AJ currently has
+                    <strong>534,200 kg</strong>
+                    in stock, while the reconciliation shows a
+                    <strong>44,439 kg</strong> difference against
+                    the legacy summary.
+
+                </p>
+
+
+                <div class="confidence">
+
+                    <div class="confidence-top">
+
+                        <span>
+                            Confidence
+                        </span>
+
+                        <span>
+                            91%
+                        </span>
+
+                    </div>
+
+                    <div class="confidence-bar">
+
+                        <div class="confidence-fill"
+                             style="width:91%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div style="margin-top:14px">
+
+                <button class="btn"
+                        style="background:#fff;color:#1d4ed8"
+                        onclick="showPageById('brain')">
+                    Review Recommendation
+                </button>
+
+                <button class="btn secondary"
+                        style="background:transparent;color:#fff;border-color:#ffffff33;margin-left:6px"
+                        onclick="showPageById('reconciliation')">
+                    View Evidence
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="panel">
+
+            <div class="panel-head">
+
+                <h2>
+                    Revenue Trend
+                </h2>
+
+                <span>
+                    Last 7 months
+                </span>
+
+            </div>
+
+
+            <div class="chart">
+
+                <div class="bar-wrap">
+                    <div class="bar" style="height:42%"></div>
+                    <div class="bar-label">Feb</div>
+                </div>
+
+                <div class="bar-wrap">
+                    <div class="bar" style="height:52%"></div>
+                    <div class="bar-label">Mar</div>
+                </div>
+
+                <div class="bar-wrap">
+                    <div class="bar" style="height:48%"></div>
+                    <div class="bar-label">Apr</div>
+                </div>
+
+                <div class="bar-wrap">
+                    <div class="bar" style="height:63%"></div>
+                    <div class="bar-label">May</div>
+                </div>
+
+                <div class="bar-wrap">
+                    <div class="bar" style="height:58%"></div>
+                    <div class="bar-label">Jun</div>
+                </div>
+
+                <div class="bar-wrap">
+                    <div class="bar" style="height:76%"></div>
+                    <div class="bar-label">Jul</div>
+                </div>
+
+                <div class="bar-wrap">
+                    <div class="bar current" style="height:91%"></div>
+                    <div class="bar-label">Aug</div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PIPELINE -->
+
+    <div class="panel">
+
+        <div class="panel-head">
+
+            <h2>
+                Business Pipeline
+            </h2>
+
+            <span>
+                Follow the money →
+            </span>
+
+        </div>
+
+
+        <div class="pipeline">
+
+            <div class="stage active">
+
+                <div class="stage-number">
+                    42
+                </div>
+
+                <div class="stage-name">
+                    Enquiries
+                </div>
+
+                <div class="stage-line"></div>
+
+            </div>
+
+            <div class="stage active">
+
+                <div class="stage-number">
+                    27
+                </div>
+
+                <div class="stage-name">
+                    Qualified
+                </div>
+
+                <div class="stage-line"></div>
+
+            </div>
+
+            <div class="stage active">
+
+                <div class="stage-number">
+                    19
+                </div>
+
+                <div class="stage-name">
+                    Quoted
+                </div>
+
+                <div class="stage-line"></div>
+
+            </div>
+
+            <div class="stage active">
+
+                <div class="stage-number">
+                    11
+                </div>
+
+                <div class="stage-name">
+                    Negotiation
+                </div>
+
+                <div class="stage-line"></div>
+
+            </div>
+
+            <div class="stage">
+
+                <div class="stage-number">
+                    7
+                </div>
+
+                <div class="stage-name">
+                    Won
+                </div>
+
+                <div class="stage-line"></div>
+
+            </div>
+
+            <div class="stage">
+
+                <div class="stage-number">
+                    5
+                </div>
+
+                <div class="stage-name">
+                    Procurement
+                </div>
+
+                <div class="stage-line"></div>
+
+            </div>
+
+            <div class="stage">
+
+                <div class="stage-number">
+                    4
+                </div>
+
+                <div class="stage-name">
+                    Dispatch
+                </div>
+
+                <div class="stage-line"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- STOCK + ALERTS -->
+
+    <div class="grid-2">
+
+        <div class="panel">
+
+            <div class="panel-head">
+
+                <h2>
+                    Stock by Grade
+                </h2>
+
+                <span onclick="showPageById('stock')">
+                    WB1 Stock →
+                </span>
+
+            </div>
+
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Grade</th>
+                        <th>Stock</th>
+                        <th>Lots</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>GR 11 AJ</td>
+                        <td>534,200 kg</td>
+                        <td>420</td>
+                        <td>
+                            <span class="badge amber">
+                                Review
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>GR 22 A</td>
+                        <td>410,450 kg</td>
+                        <td>382</td>
+                        <td>
+                            <span class="badge green">
+                                OK
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>A 36</td>
+                        <td>365,180 kg</td>
+                        <td>310</td>
+                        <td>
+                            <span class="badge green">
+                                OK
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>GR 91</td>
+                        <td>280,900 kg</td>
+                        <td>255</td>
+                        <td>
+                            <span class="badge red">
+                                Mismatch
+                            </span>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <div class="panel">
+
+            <div class="panel-head">
+
+                <h2>
+                    Critical Alerts
+                </h2>
+
+                <span>
+                    5 alerts
+                </span>
+
+            </div>
+
+
+            <div class="alert">
+
+                <strong>
+                    🔴 Credit limit exceeded
+                </strong>
+
+                <p>
+                    ABC Engineering · ₹18.5L exposure
+                </p>
+
+            </div>
+
+
+            <div class="alert">
+
+                <strong>
+                    🟠 Stock reconciliation difference
+                </strong>
+
+                <p>
+                    GR 11 AJ · 44,439 kg difference
+                </p>
+
+            </div>
+
+
+            <div class="alert">
+
+                <strong>
+                    🔴 Missing traceability
+                </strong>
+
+                <p>
+                    49 purchases have no heat/plate key
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ORDERS -->
+
+    <div class="panel">
+
+        <div class="panel-head">
+
+            <h2>
+                Active Orders
+            </h2>
+
+            <span onclick="showPageById('orders')">
+                View all →
+            </span>
+
+        </div>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Order</th>
+                    <th>Customer</th>
+                    <th>Material</th>
+                    <th>Value</th>
+                    <th>Margin</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>#ORD-2481</td>
+                    <td>ABC Engineering</td>
+                    <td>SS 304 · 8 MT</td>
+                    <td>₹18.4L</td>
+                    <td>9.2%</td>
+                    <td><span class="badge green">Ready</span></td>
+                </tr>
+
+                <tr>
+                    <td>#ORD-2480</td>
+                    <td>Metro Fabricators</td>
+                    <td>MS Plate · 22 MT</td>
+                    <td>₹24.7L</td>
+                    <td>7.4%</td>
+                    <td><span class="badge amber">Procurement</span></td>
+                </tr>
+
+                <tr>
+                    <td>#ORD-2478</td>
+                    <td>Bharat Projects</td>
+                    <td>SS 316 · 5 MT</td>
+                    <td>₹21.2L</td>
+                    <td>11.1%</td>
+                    <td><span class="badge green">Confirmed</span></td>
+                </tr>
+
+                <tr>
+                    <td>#ORD-2475</td>
+                    <td>Raj Infrastructure</td>
+                    <td>GI Sheet · 14 MT</td>
+                    <td>₹12.8L</td>
+                    <td>6.8%</td>
+                    <td><span class="badge red">Credit Hold</span></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+                         DIGITAL BRAIN
+========================================================= -->
+
+<section id="brain" class="page">
+
+    <div class="page-head">
+
+        <div>
+            <h1>Digital Brain</h1>
+
+            <p>
+                Intelligence, recommendations, evidence and decision support
+            </p>
+        </div>
+
+        <button class="btn primary"
+                onclick="askBrain()">
+            Ask Digital Brain
+        </button>
+
+    </div>
+
+
+    <div class="brain-grid">
+
+        <div class="panel brain-chat">
+
+            <div class="panel-head">
+
+                <h2>
+                    Conversation
+                </h2>
+
+                <span>
+                    ● Online
+                </span>
+
+            </div>
+
+
+            <div class="chat-body"
+                 id="chatBody">
+
+                <div class="message ai">
+
+                    Hello Sagar. I am monitoring the current
+                    business state.
+
+                    <br><br>
+
+                    I have identified:
+
+                    <br>
+                    • 49 missing traceability keys
+                    <br>
+                    • 11 unmatched sales
+                    <br>
+                    • 61,159 kg reconciliation difference
+                    <br>
+                    • 1 customer currently on credit hold
+
+                </div>
+
+
+                <div class="message user">
+
+                    What requires my attention first?
+
+                </div>
+
+
+                <div class="message ai">
+
+                    The highest-priority issue is the
+                    <strong>49 purchase records without
+                    heat/plate traceability keys</strong>.
+
+                    This affects the ability to trace inventory
+                    back to its source.
+
+                    I recommend reviewing those records before
+                    relying on the affected stock for consequential
+                    decisions.
+
+                </div>
+
+            </div>
+
+
+            <div class="chat-input">
+
+                <input
+                    id="brainInput"
+                    placeholder="Ask about stock, margin, credit, orders..."
+                    onkeydown="sendBrain(event)"
+                >
+
+                <button class="btn primary"
+                        onclick="sendBrainButton()">
+                    Send
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div>
+
+            <div class="panel">
+
+                <div class="panel-head">
+                    <h2>Decision Queue</h2>
+                    <span>4 items</span>
+                </div>
+
+
+                <div class="alert">
+
+                    <strong>
+                        🔴 High · Traceability
+                    </strong>
+
+                    <p>
+                        49 purchase records
+                    </p>
+
+                </div>
+
+
+                <div class="alert">
+
+                    <strong>
+                        🔴 High · Credit
+                    </strong>
+
+                    <p>
+                        ABC Engineering
+                    </p>
+
+                </div>
+
+
+                <div class="alert">
+
+                    <strong>
+                        🟠 Medium · Reconciliation
+                    </strong>
+
+                    <p>
+                        GR 11 AJ
+                    </p>
+
+                </div>
+
+
+                <div class="alert">
+
+                    <strong>
+                        🔵 Opportunity
+                    </strong>
+
+                    <p>
+                        SS 304 replenishment
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-head">
+                    <h2>Brain Health</h2>
+                </div>
+
+
+                <div class="mini-grid">
+
+                    <div class="mini">
+                        <span>Confidence</span>
+                        <strong>91%</strong>
+                    </div>
+
+                    <div class="mini">
+                        <span>Evidence</span>
+                        <strong>96%</strong>
+                    </div>
+
+                    <div class="mini">
+                        <span>Data Quality</span>
+                        <strong>82%</strong>
+                    </div>
+
+                    <div class="mini">
+                        <span>Alerts</span>
+                        <strong>13</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <div class="panel-head">
+
+            <h2>
+                Recent Recommendations
+            </h2>
+
+            <span>
+                Recommendation history
+            </span>
+
+        </div>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Time</th>
+                    <th>Type</th>
+                    <th>Recommendation</th>
+                    <th>Evidence</th>
+                    <th>Confidence</th>
+                    <th>Authority</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>12:04</td>
+                    <td><span class="badge purple">Stock</span></td>
+                    <td>Review GR 11 AJ reconciliation</td>
+                    <td>WB1 + Legacy</td>
+                    <td>91%</td>
+                    <td>Advisory</td>
+                </tr>
+
+                <tr>
+                    <td>11:42</td>
+                    <td><span class="badge amber">Credit</span></td>
+                    <td>Hold ABC Engineering release</td>
+                    <td>Exposure + policy</td>
+                    <td>88%</td>
+                    <td>Human approval</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+                    MARKET INTELLIGENCE
+========================================================= -->
+
+<section id="market" class="page">
+
+    <div class="page-head">
+
+        <div>
+            <h1>Market Intelligence</h1>
+            <p>Market movement, demand signals and competitor intelligence</p>
+        </div>
+
+        <button class="btn primary">
+            + Add Intelligence
+        </button>
+
+    </div>
+
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="label">SS 304 Market</div>
+            <div class="value">↑ 2.8%</div>
+            <div class="change good">Strong demand</div>
+        </div>
+
+        <div class="card">
+            <div class="label">MS Plate</div>
+            <div class="value">↓ 1.4%</div>
+            <div class="change danger-text">Supply increasing</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Active Signals</div>
+            <div class="value">27</div>
+            <div class="change">Across 8 grades</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Opportunities</div>
+            <div class="value">9</div>
+            <div class="change good">AI identified</div>
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <div class="panel-head">
+            <h2>Market Signals</h2>
+            <span>Updated today</span>
+        </div>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Material</th>
+                    <th>Direction</th>
+                    <th>Change</th>
+                    <th>Demand</th>
+                    <th>Signal</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>SS 304</td>
+                    <td>↑</td>
+                    <td>+2.8%</td>
+                    <td>High</td>
+                    <td><span class="badge green">Opportunity</span></td>
+                </tr>
+
+                <tr>
+                    <td>MS Plate</td>
+                    <td>↓</td>
+                    <td>-1.4%</td>
+                    <td>Medium</td>
+                    <td><span class="badge amber">Watch</span></td>
+                </tr>
+
+                <tr>
+                    <td>SS 316</td>
+                    <td>↑</td>
+                    <td>+1.9%</td>
+                    <td>High</td>
+                    <td><span class="badge green">Strong</span></td>
+                </tr>
+
+                <tr>
+                    <td>GI Sheet</td>
+                    <td>→</td>
+                    <td>+0.2%</td>
+                    <td>Stable</td>
+                    <td><span class="badge blue">Stable</span></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+                         CUSTOMERS
+========================================================= -->
+
+<section id="customers" class="page">
+
+    <div class="page-head">
+
+        <div>
+            <h1>Customers & Relationships</h1>
+            <p>Accounts, contacts, segmentation and relationship state</p>
+        </div>
+
+        <button class="btn primary">
+            + New Customer
+        </button>
+
+    </div>
+
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="label">Active Customers</div>
+            <div class="value">184</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Tier A</div>
+            <div class="value">32</div>
+        </div>
+
+        <div class="card">
+            <div class="label">At Risk</div>
+            <div class="value danger-text">11</div>
+        </div>
+
+        <div class="card">
+            <div class="label">New This Month</div>
+            <div class="value">17</div>
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <input class="table-search"
+               placeholder="Search customer, GSTIN, contact...">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Tier</th>
+                    <th>Revenue</th>
+                    <th>Outstanding</th>
+                    <th>Last Order</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>ABC Engineering</td>
+                    <td><span class="badge blue">A</span></td>
+                    <td>₹1.42 Cr</td>
+                    <td>₹18.5L</td>
+                    <td>17 Aug</td>
+                    <td><span class="badge red">Credit Hold</span></td>
+                </tr>
+
+                <tr>
+                    <td>Bharat Projects</td>
+                    <td><span class="badge blue">A</span></td>
+                    <td>₹98L</td>
+                    <td>₹12.2L</td>
+                    <td>16 Aug</td>
+                    <td><span class="badge green">Healthy</span></td>
+                </tr>
+
+                <tr>
+                    <td>Metro Fabricators</td>
+                    <td><span class="badge amber">B</span></td>
+                    <td>₹72L</td>
+                    <td>₹8.1L</td>
+                    <td>15 Aug</td>
+                    <td><span class="badge green">Healthy</span></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+                         ENQUIRIES
+========================================================= -->
+
+<section id="enquiries" class="page">
+
+    <div class="page-head">
+
+        <div>
+            <h1>Enquiries</h1>
+            <p>Enquiry qualification and conversion pipeline</p>
+        </div>
+
+        <button class="btn primary"
+                onclick="openModal('enquiryModal')">
+            + New Enquiry
+        </button>
+
+    </div>
+
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="label">Open Enquiries</div>
+            <div class="value">42</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Qualified</div>
+            <div class="value">27</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Quoted</div>
+            <div class="value">19</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Conversion</div>
+            <div class="value">16.7%</div>
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Enquiry</th>
+                    <th>Customer</th>
+                    <th>Material</th>
+                    <th>Quantity</th>
+                    <th>Expected Value</th>
+                    <th>Stage</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>#ENQ-5412</td>
+                    <td>ABC Engineering</td>
+                    <td>SS 304</td>
+                    <td>8 MT</td>
+                    <td>₹18L</td>
+                    <td><span class="badge blue">Quoted</span></td>
+                </tr>
+
+                <tr>
+                    <td>#ENQ-5411</td>
+                    <td>Bharat Projects</td>
+                    <td>SS 316</td>
+                    <td>5 MT</td>
+                    <td>₹21L</td>
+                    <td><span class="badge amber">Negotiation</span></td>
+                </tr>
+
+                <tr>
+                    <td>#ENQ-5409</td>
+                    <td>Metro Fabricators</td>
+                    <td>MS Plate</td>
+                    <td>22 MT</td>
+                    <td>₹25L</td>
+                    <td><span class="badge green">Qualified</span></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+                       PRICING
+========================================================= -->
+
+<section id="pricing" class="page">
+
+    <div class="page-head">
+
+        <div>
+            <h1>Pricing & Margin</h1>
+            <p>Commercial pricing, floors and approval decisions</p>
+        </div>
+
+        <button class="btn primary">
+            + Price Deal
+        </button>
+
+    </div>
+
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="label">Average Margin</div>
+            <div class="value">8.7%</div>
+            <div class="change good">Target 8%</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Deals Below Floor</div>
+            <div class="value danger-text">4</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Pending Approval</div>
+            <div class="value">7</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Margin Opportunity</div>
+            <div class="value good">₹14.2L</div>
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Deal</th>
+                    <th>Customer</th>
+                    <th>Material</th>
+                    <th>Sell Price</th>
+                    <th>Margin</th>
+                    <th>Decision</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>#QT-921</td>
+                    <td>Bharat Projects</td>
+                    <td>SS 316</td>
+                    <td>₹4.24L/MT</td>
+                    <td>11.1%</td>
+                    <td><span class="badge green">Approved</span></td>
+                </tr>
+
+                <tr>
+                    <td>#QT-918</td>
+                    <td>ABC Engineering</td>
+                    <td>SS 304</td>
+                    <td>₹2.30L/MT</td>
+                    <td>5.2%</td>
+                    <td><span class="badge red">Below Floor</span></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+                         CREDIT
+========================================================= -->
+
+<section id="credit" class="page">
+
+    <div class="page-head">
+
+        <div>
+            <h1>Credit & Counterparty Risk</h1>
+            <p>Exposure, limits, security and release decisions</p>
+        </div>
+
+        <button class="btn primary">
+            Run Credit Review
+        </button>
+
+    </div>
+
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="label">Total Exposure</div>
+            <div class="value">₹3.18 Cr</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Overdue</div>
+            <div class="value danger-text">₹62L</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Credit Holds</div>
+            <div class="value danger-text">4</div>
+        </div>
+
+        <div class="card">
+            <div class="label">High Risk Accounts</div>
+            <div class="value warning-text">9</div>
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Limit</th>
+                    <th>Exposure</th>
+                    <th>Overdue</th>
+                    <th>Risk</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>ABC Engineering</td>
+                    <td>₹15L</td>
+                    <td>₹18.5L</td>
+                    <td>₹6.2L</td>
+                    <td><span class="badge red">High</span></td>
+                    <td>Hold</td>
+                </tr>
+
+                <tr>
+                    <td>Bharat Projects</td>
+                    <td>₹30L</td>
+                    <td>₹12.2L</td>
+                    <td>₹1.2L</td>
+                    <td><span class="badge green">Low</span></td>
+                    <td>Release</td>
+                </tr>
+
+                <tr>
+                    <td>Metro Fabricators</td>
+                    <td>₹20L</td>
+                    <td>₹8.1L</td>
+                    <td>₹0</td>
+                    <td><span class="badge green">Low</span></td>
+                    <td>Release</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+                         ORDERS
+========================================================= -->
+
+<section id="orders" class="page">
+
+    <div class="page-head">
+
+        <div>
+            <h1>Orders</h1>
+            <p>Quotation, negotiation, confirmed orders and release</p>
+        </div>
+
+        <button class="btn primary">
+            + New Order
+        </button>
+
+    </div>
+
+
+    <div class="panel">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Order</th>
+                    <th>Customer</th>
+                    <th>Material</th>
+                    <th>Qty</th>
+                    <th>Value</th>
+                    <th>Margin</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>#ORD-2481</td>
+                    <td>ABC Engineering</td>
+                    <td>SS 304</td>
+                    <td>8 MT</td>
+                    <td>₹18.4L</td>
+                    <td>9.2%</td>
+                    <td><span class="badge green">Ready</span></td>
+                </tr>
+
+                <tr>
+                    <td>#ORD-2480</td>
+                    <td>Metro Fabricators</td>
+                    <td>MS Plate</td>
+                    <td>22 MT</td>
+                    <td>₹24.7L</td>
+                    <td>7.4%</td>
+                    <td><span class="badge amber">Procurement</span></td>
+                </tr>
+
+                <tr>
+                    <td>#ORD-2475</td>
+                    <td>Raj Infrastructure</td>
+                    <td>GI Sheet</td>
+                    <td>14 MT</td>
+                    <td>₹12.8L</td>
+                    <td>6.8%</td>
+                    <td><span class="badge red">Credit Hold</span></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+                      PROCUREMENT
+========================================================= -->
+
+<section id="procurement" class="page">
+
+    <div class="page-head">
+
+        <div>
+            <h1>Procurement & Suppliers</h1>
+            <p>Purchase decisions, suppliers and landed cost</p>
+        </div>
+
+        <button class="btn primary">
+            + Purchase Request
+        </button>
+
+    </div>
+
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="label">Open Purchases</div>
+            <div class="value">18</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Pending Value</div>
+            <div class="value">₹1.84 Cr</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Supplier Orders</div>
+            <div class="value">31</div>
+        </div>
+
+        <div class="card">
+            <div class="label">AI Opportunities</div>
+            <div class="value good">6</div>
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>PO</th>
+                    <th>Supplier</th>
+                    <th>Material</th>
+                    <th>Qty</th>
+                    <th>Value</th>
+                    <th>Delivery</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>#PO-8841</td>
+                    <td>ABC Steel Mills</td>
+                    <td>MS Plate</td>
+                    <td>22 MT</td>
+                    <td>₹19.4L</td>
+                    <td>21 Aug</td>
+                    <td><span class="badge amber">In Transit</span></td>
+                </tr>
+
+                <tr>
+                    <td>#PO-8839</td>
+                    <td>Metro Steel</td>
+                    <td>SS 304</td>
+                    <td>18 MT</td>
+                    <td>₹36L</td>
+                    <td>24 Aug</td>
+                    <td><span class="badge blue">Confirmed</span></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+                    WB1 STOCK CONTROL
+========================================================= -->
+
+<section id="stock" class="page">
+
+    <div class="page-head">
+
+        <div>
+            <h1>WB1 Stock Control</h1>
+            <p>Steel inventory, traceability and controlled stock operations</p>
+        </div>
+
+        <div class="actions">
+
+            <button class="btn secondary"
+                    onclick="showPageById('reconciliation')">
+                Reconciliation
+            </button>
+
+            <button class="btn primary"
+                    onclick="openModal('entryModal')">
+                + New Stock Entry
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="card-icon icon-blue">
+                ▤
+            </div>
+
+            <div class="label">
+                Current Stock
+            </div>
+
+            <div class="value">
+                2,060,891 kg
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon icon-green">
+                ◫
+            </div>
+
+            <div class="label">
+                Active Lots
+            </div>
+
+            <div class="value">
+                2,551
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon icon-red">
+                ⚠
+            </div>
+
+            <div class="label">
+                Open Exceptions
+            </div>
+
+            <div class="value danger-text">
+                83
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon icon-amber">
+                ⇄
+            </div>
+
+            <div class="label">
+                Recon Difference
+            </div>
+
+            <div class="value warning-text">
+                61,159 kg
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="grid-2">
+
+        <div class="panel">
+
+            <div class="panel-head">
+
+                <h2>
+                    Stock by Grade
+                </h2>
+
+                <span>
+                    Current derived stock
+                </span>
+
+            </div>
+
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Grade</th>
+                        <th>Stock</th>
+                        <th>Lots</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>GR 11 AJ</td>
+                        <td>534,200 kg</td>
+                        <td>420</td>
+                        <td><span class="badge amber">Review</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>GR 22 A</td>
+                        <td>410,450 kg</td>
+                        <td>382</td>
+                        <td><span class="badge green">OK</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>A 36</td>
+                        <td>365,180 kg</td>
+                        <td>310</td>
+                        <td><span class="badge green">OK</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>GR 91</td>
+                        <td>280,900 kg</td>
+                        <td>255</td>
+                        <td><span class="badge red">Mismatch</span></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <div class="panel">
+
+            <div class="panel-head">
+
+                <h2>
+                    Needs Attention
+                </h2>
+
+                <span>
+                    Exception Watchdog
+                </span>
+
+            </div>
+
+
+            <div class="alert">
+                <strong>49 purchases</strong>
+                <p>No heat or plate traceability key.</p>
+            </div>
+
+            <div class="alert">
+                <strong>11 sales</strong>
+                <p>Key sold without purchase record.</p>
+            </div>
+
+            <div class="alert">
+                <strong>6 dates</strong>
+                <p>Impossible or stored as text.</p>
+            </div>
+
+            <div class="alert">
+                <strong>4 weights</strong>
+                <p>Dimensions and recorded weight disagree.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <div class="panel-head">
+
+            <h2>
+                Stock Control Workflow
+            </h2>
+
+        </div>
+
+
+        <div class="pipeline">
+
+            <div class="stage active">
+                <div class="stage-number">1</div>
+                <div class="stage-name">Purchase</div>
+                <div class="stage-line"></div>
+            </div>
+
+            <div class="stage active">
+                <div class="stage-number">2</div>
+                <div class="stage-name">Lot Created</div>
+                <div class="stage-line"></div>
+            </div>
+
+            <div class="stage active">
+                <div class="stage-number">3</div>
+                <div class="stage-name">Traceability</div>
+                <div class="stage-line"></div>
+            </div>
+
+            <div class="stage active">
+                <div class="stage-number">4</div>
+                <div class="stage-name">Stock</div>
+                <div class="stage-line"></div>
+            </div>
+
+            <div class="stage">
+                <div class="stage-number">5</div>
+                <div class="stage-name">Sale</div>
+                <div class="stage-line"></div>
+            </div>
+
+            <div class="stage">
+                <div class="stage-number">6</div>
+                <div class="stage-name">Dispatch</div>
+                <div class="stage-line"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+                         LOTS
+========================================================= -->
+
+<section id="lots" class="page">
+
+    <div class="page-head">
+
+        <div>
+            <h1>Lots / Plate Inventory</h1>
+            <p>Lot-level steel inventory and traceability</p>
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <input
+            id="lotSearch"
+            class="table-search"
+            placeholder="Search lot, grade, heat or plate..."
+            oninput="filterLots()"
+        >
+
+
+        <table id="lotsTable">
+
+            <thead>
+
+                <tr>
+                    <th>Lot ID</th>
+                    <th>Grade</th>
+                    <th>Thickness</th>
+                    <th>Heat</th>
+                    <th>Plate</th>
+                    <th>Purchased</th>
+                    <th>Sold</th>
+                    <th>Balance</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>L-000001</td>
+                    <td>GR 11</td>
+                    <td>12.70 mm</td>
+                    <td>H12345</td>
+                    <td>P001</td>
+                    <td>1,200</td>
+                    <td>400</td>
+                    <td>800 kg</td>
+                    <td><span class="badge green">Available</span></td>
+                </tr>
+
+                <tr>
+                    <td>L-000002</td>
+                    <td>GR 22 A</td>
+                    <td>16.00 mm</td>
+                    <td>H55555</td>
+                    <td>P002</td>
+                    <td>2,500</td>
+                    <td>1,000</td>
+                    <td>1,500 kg</td>
+                    <td><span class="badge green">Available</span></td>
+                </tr>
+
+                <tr>
+                    <td>L-000003</td>
+                    <td>A 36</td>
+                    <td>25.40 mm</td>
+                    <td>Unknown</td>
+                    <td>P003</td>
+                    <td>1,800</td>
+                    <td>300</td>
+                    <td>1,500 kg</td>
+                    <td><span class="badge amber">Unknown Heat</span></td>
+                </tr>
+
+                <tr>
+                    <td>L-000004</td>
+                    <td>GR 91</td>
+                    <td>12.70 mm</td>
+                    <td>H77881</td>
+                    <td>P004</td>
+                    <td>900</td>
+                    <td>900</td>
+                    <td>0 kg</td>
+                    <td><span class="badge blue">Sold</span></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+                      TRANSACTIONS
+========================================================= -->
+
+<section id="transactions" class="page">
+
+    <div class="page-head">
+
+        <div>
+            <h1>Transaction Ledger</h1>
+            <p>Append-only controlled stock movement ledger</p>
+        </div>
+
+        <button class="btn primary"
+                onclick="openModal('entryModal')">
+            + New Transaction
+        </button>
+
+    </div>
+
+
+    <div class="panel">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Lot</th>
+                    <th>Weight</th>
+                    <th>Basis</th>
+                    <th>Party</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>TXN-1041</td>
+                    <td>17 Aug 2026</td>
+                    <td><span class="badge green">PURCHASE</span></td>
+                    <td>L-000001</td>
+                    <td>1,200 kg</td>
+                    <td>RECORDED</td>
+                    <td>ABC Steel</td>
+                    <td>Posted</td>
+                </tr>
+
+                <tr>
+                    <td>TXN-1042</td>
+                    <td>18 Aug 2026</td>
+                    <td><span class="badge red">SALE</span></td>
+                    <td>L-000001</td>
+                    <td>400 kg</td>
+                    <td>INVOICE</td>
+                    <td>XYZ Ltd</td>
+                    <td>Posted</td>
+                </tr>
+
+                <tr>
+                    <td>TXN-1043</td>
+                    <td>18 Aug 2026</td>
+                    <td><span class="badge amber">REVERSAL</span></td>
+                    <td>L-000004</td>
+                    <td>900 kg</td>
+                    <td>RECORDED</td>
+                    <td>—</td>
+                    <td>Reverses TXN-1030</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+                      EXCEPTIONS
+========================================================= -->
+
+<section id="exceptions" class="page">
+
+    <div class="page-head">
+
+        <div>
+            <h1>Exception Watchdog</h1>
+            <p>Data quality, traceability and operational exceptions</p>
+        </div>
+
+    </div>
+
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="label">Traceability</div>
+            <div class="value danger-text">49</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Unmatched Sales</div>
+            <div class="value danger-text">11</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Weight Issues</div>
+            <div class="value warning-text">4</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Date Issues</div>
+            <div class="value warning-text">6</div>
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Severity</th>
+                    <th>Check</th>
+                    <th>Count</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td><span class="badge red">High</span></td>
+                    <td>Purchase with no traceability key</td>
+                    <td>49</td>
+                    <td>Review lot data</td>
+                </tr>
+
+                <tr>
+                    <td><span class="badge red">High</span></td>
+                    <td>Key sold with no purchase</td>
+                    <td>11</td>
+                    <td>Trace transaction</td>
+                </tr>
+
+                <tr>
+                    <td><span class="badge amber">Medium</span></td>
+                    <td>Weight vs dimensions differs &gt;40%</td>
+                    <td>4</td>
+                    <td>Verify weight</td>
+                </tr>
+
+                <tr>
+                    <td><span class="badge amber">Medium</span></td>
+                    <td>Impossible or text date</td>
+                    <td>6</td>
+                    <td>Correct source</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+                    RECONCILIATION
+========================================================= -->
+
+<section id="reconciliation" class="page">
+
+    <div class="page-head">
+
+        <div>
+            <h1>Parallel-running Reconciliation</h1>
+            <p>Derived stock versus legacy balance</p>
+        </div>
+
+        <button class="btn primary">
+            Run Reconciliation
+        </button>
+
+    </div>
+
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="label">Derived Stock</div>
+            <div class="value">2,060,891 kg</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Legacy Balance</div>
+            <div class="value">1,999,732 kg</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Difference</div>
+            <div class="value warning-text">61,159 kg</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Grades With Difference</div>
+            <div class="value danger-text">2</div>
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Grade</th>
+                    <th>Derived</th>
+                    <th>Legacy Summary</th>
+                    <th>Legacy Balance</th>
+                    <th>Difference</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>GR 22 A</td>
+                    <td>410,450</td>
+                    <td>410,450</td>
+                    <td>410,450</td>
+                    <td><span class="badge green">0 kg</span></td>
+                </tr>
+
+                <tr>
+                    <td>A 36</td>
+                    <td>365,180</td>
+                    <td>340,790</td>
+                    <td>365,180</td>
+                    <td><span class="badge red">24,390 kg</span></td>
+                </tr>
+
+                <tr>
+                    <td>GR 11 AJ</td>
+                    <td>534,200</td>
+                    <td>489,761</td>
+                    <td>534,200</td>
+                    <td><span class="badge red">44,439 kg</span></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+                         AUDIT
+========================================================= -->
+
+<section id="audit" class="page">
+
+    <div class="page-head">
+
+        <div>
+            <h1>Audit Log</h1>
+            <p>Controlled changes and system activity</p>
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Time</th>
+                    <th>User</th>
+                    <th>Area</th>
+                    <th>Action</th>
+                    <th>Result</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>17 Aug 12:05</td>
+                    <td>Khushi</td>
+                    <td>Transactions</td>
+                    <td>Direct edit</td>
+                    <td><span class="badge red">Reverted</span></td>
+                </tr>
+
+                <tr>
+                    <td>17 Aug 11:42</td>
+                    <td>System</td>
+                    <td>Stock</td>
+                    <td>Rebuild</td>
+                    <td><span class="badge green">Success</span></td>
+                </tr>
+
+                <tr>
+                    <td>17 Aug 07:00</td>
+                    <td>System</td>
+                    <td>Reconciliation</td>
+                    <td>Daily check</td>
+                    <td><span class="badge amber">Differences found</span></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+                         DISPATCH
+========================================================= -->
+
+<section id="dispatch" class="page">
+
+    <div class="page-head">
+
+        <div>
+            <h1>Fulfilment & Dispatch</h1>
+            <p>Orders moving from stock to customer delivery</p>
+        </div>
+
+        <button class="btn primary">
+            + Dispatch
+        </button>
+
+    </div>
+
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="label">Ready to Dispatch</div>
+            <div class="value">7</div>
+        </div>
+
+        <div class="card">
+            <div class="label">In Transit</div>
+            <div class="value">11</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Delivered Today</div>
+            <div class="value good">9</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Documentation Issues</div>
+            <div class="value danger-text">2</div>
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Dispatch</th>
+                    <th>Order</th>
+                    <th>Customer</th>
+                    <th>Material</th>
+                    <th>Weight</th>
+                    <th>Transport</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>#DSP-884</td>
+                    <td>#ORD-2481</td>
+                    <td>ABC Engineering</td>
+                    <td>SS 304</td>
+                    <td>8 MT</td>
+                    <td>Truck MH12AB1234</td>
+                    <td><span class="badge green">Ready</span></td>
+                </tr>
+
+                <tr>
+                    <td>#DSP-881</td>
+                    <td>#ORD-2478</td>
+                    <td>Bharat Projects</td>
+                    <td>SS 316</td>
+                    <td>5 MT</td>
+                    <td>Truck RJ14XY8821</td>
+                    <td><span class="badge blue">In Transit</span></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+                       CASH COLLECTION
+========================================================= -->
+
+<section id="cash" class="page">
+
+    <div class="page-head">
+
+        <div>
+            <h1>Invoicing, Collection & Cash</h1>
+            <p>Working capital and receivable cycle</p>
+        </div>
+
+        <button class="btn primary">
+            Record Collection
+        </button>
+
+    </div>
+
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="label">Receivables</div>
+            <div class="value">₹3.18 Cr</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Overdue</div>
+            <div class="value danger-text">₹62L</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Collected This Month</div>
+            <div class="value good">₹1.92 Cr</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Avg Collection Days</div>
+            <div class="value">38</div>
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Customer</th>
+                    <th>Invoice</th>
+                    <th>Invoice Value</th>
+                    <th>Outstanding</th>
+                    <th>Due</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>ABC Engineering</td>
+                    <td>INV-4421</td>
+                    <td>₹18.4L</td>
+                    <td>₹18.4L</td>
+                    <td>2 Aug</td>
+                    <td><span class="badge red">Overdue</span></td>
+                </tr>
+
+                <tr>
+                    <td>Bharat Projects</td>
+                    <td>INV-4418</td>
+                    <td>₹21.2L</td>
+                    <td>₹5.2L</td>
+                    <td>28 Aug</td>
+                    <td><span class="badge green">Within Terms</span></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+                         REPORTS
+========================================================= -->
+
+<section id="reports" class="page">
+
+    <div class="page-head">
+
+        <div>
+            <h1>Reports</h1>
+            <p>Business, stock, commercial and operational reporting</p>
+        </div>
+
+        <button class="btn primary"
+                onclick="exportData()">
+            Export Report
+        </button>
+
+    </div>
+
+
+    <div class="grid-3">
+
+        <div class="panel">
+
+            <div class="panel-head">
+                <h2>Business Performance</h2>
+            </div>
+
+            <p class="muted">
+                Revenue, margin, customer and deal performance.
+            </p>
+
+            <br>
+
+            <button class="btn secondary">
+                Generate
+            </button>
+
+        </div>
+
+
+        <div class="panel">
+
+            <div class="panel-head">
+                <h2>Stock Report</h2>
+            </div>
+
+            <p class="muted">
+                Current stock, lots, ageing and reconciliation.
+            </p>
+
+            <br>
+
+            <button class="btn secondary">
+                Generate
+            </button>
+
+        </div>
+
+
+        <div class="panel">
+
+            <div class="panel-head">
+                <h2>Cash Report</h2>
+            </div>
+
+            <p class="muted">
+                Receivables, collections and working capital.
+            </p>
+
+            <br>
+
+            <button class="btn secondary">
+                Generate
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+                         SETTINGS
+========================================================= -->
+
+<section id="settings" class="page">
+
+    <div class="page-head">
+
+        <div>
+            <h1>Settings</h1>
+            <p>System configuration and access controls</p>
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <div class="panel-head">
+            <h2>System Preferences</h2>
+        </div>
+
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Company Name</label>
+                <input value="Sambhav Pipes & Fittings">
+            </div>
+
+            <div class="field">
+                <label>Currency</label>
+                <select>
+                    <option>INR ₹</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Weight Unit</label>
+                <select>
+                    <option>KG</option>
+                    <option>MT</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Financial Year</label>
+                <select>
+                    <option>2026–27</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Data Mode</label>
+                <select>
+                    <option>Production</option>
+                    <option>Test</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>AI Mode</label>
+                <select>
+                    <option>Advisory</option>
+                    <option>Observer</option>
+                </select>
+            </div>
+
+        </div>
+
+        <br>
+
+        <button class="btn primary">
+            Save Settings
+        </button>
+
+    </div>
+
+
+    <div class="panel">
+
+        <div class="panel-head">
+            <h2>System Status</h2>
+        </div>
+
+        <table>
+
+            <tr>
+                <td>WB1 Stock Control</td>
+                <td><span class="badge green">Connected</span></td>
+            </tr>
+
+            <tr>
+                <td>Digital Brain</td>
+                <td><span class="badge green">Online</span></td>
+            </tr>
+
+            <tr>
+                <td>Data Store</td>
+                <td><span class="badge green">Healthy</span></td>
+            </tr>
+
+            <tr>
+                <td>Reconciliation</td>
+                <td><span class="badge amber">Differences</span></td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+</section>
+</main>
+
+</div>
+
+
+<!-- =========================================================
+                       NEW STOCK ENTRY
+========================================================= -->
+
+<div class="modal"
+     id="entryModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h2>
+                    New Stock Entry
+                </h2>
+
+                <p>
+                    Controlled purchase or sale entry
+                </p>
+
+            </div>
+
+            <button class="close"
+                    onclick="closeModal('entryModal')">
+                ✕
+            </button>
+
+        </div>
+
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Transaction Type</label>
+                <select>
+                    <option>PURCHASE</option>
+                    <option>SALE</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Grade</label>
+                <select>
+                    <option>GR 11</option>
+                    <option>GR 22 A</option>
+                    <option>A 36</option>
+                    <option>GR 91</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Make / Mill</label>
+                <input placeholder="Mill / Make">
+            </div>
+
+            <div class="field">
+                <label>Thickness (mm)</label>
+                <input type="number" step=".01">
+            </div>
+
+            <div class="field">
+                <label>Width (mm)</label>
+                <input type="number" step=".01">
+            </div>
+
+            <div class="field">
+                <label>Length (mm)</label>
+                <input type="number" step=".01">
+            </div>
+
+            <div class="field">
+                <label>Pieces</label>
+                <input type="number">
+            </div>
+
+            <div class="field">
+                <label>Weight (kg)</label>
+                <input id="entryWeight"
+                       type="number"
+                       oninput="weightCheck()">
+            </div>
+
+            <div class="field">
+                <label>Weight Basis</label>
+                <select>
+                    <option>THEORETICAL</option>
+                    <option>RECORDED</option>
+                    <option>MTC</option>
+                    <option>WEIGHBRIDGE</option>
+                    <option>INVOICE</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Heat / Plate Number</label>
+                <input placeholder="Traceability key">
+            </div>
+
+            <div class="field">
+                <label>Plot</label>
+                <input placeholder="Plot">
+            </div>
+
+            <div class="field">
+                <label>Date</label>
+                <input type="date">
+            </div>
+
+            <div class="field">
+                <label>Party</label>
+                <input placeholder="Party name">
+            </div>
+
+            <div class="field">
+                <label>Invoice Number</label>
+                <input placeholder="Invoice">
+            </div>
+
+            <div class="field">
+                <label>Document Link</label>
+                <input placeholder="Drive URL">
+            </div>
+
+        </div>
+
+
+        <div id="weightWarning"
+             style="
+                display:none;
+                margin-top:15px;
+                padding:12px;
+                background:#fff7ed;
+                border:1px solid #fed7aa;
+                border-radius:8px;
+                font-size:11px;
+             ">
+
+            ⚠ Weight check:
+            entered weight may contradict the
+            plate dimensions. Verify before saving.
+
+        </div>
+
+
+        <div class="modal-actions">
+
+            <button class="btn secondary"
+                    onclick="closeModal('entryModal')">
+                Cancel
+            </button>
+
+            <button class="btn primary"
+                    onclick="saveEntry()">
+                Validate & Save
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+                       NEW ENQUIRY
+========================================================= -->
+
+<div class="modal"
+     id="enquiryModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h2>
+                    New Enquiry
+                </h2>
+
+                <p>
+                    Create a new customer enquiry
+                </p>
+
+            </div>
+
+            <button class="close"
+                    onclick="closeModal('enquiryModal')">
+                ✕
+            </button>
+
+        </div>
+
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Customer</label>
+                <input placeholder="Customer name">
+            </div>
+
+            <div class="field">
+                <label>Material</label>
+                <select>
+                    <option>SS 304</option>
+                    <option>SS 316</option>
+                    <option>MS Plate</option>
+                    <option>GI Sheet</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Quantity</label>
+                <input placeholder="Quantity">
+            </div>
+
+            <div class="field">
+                <label>Grade</label>
+                <input placeholder="Grade">
+            </div>
+
+            <div class="field">
+                <label>Required Date</label>
+                <input type="date">
+            </div>
+
+            <div class="field">
+                <label>Expected Price</label>
+                <input placeholder="₹ / MT">
+            </div>
+
+            <div class="field"
+                 style="grid-column:1/-1">
+
+                <label>
+                    Notes
+                </label>
+
+                <textarea
+                    placeholder="Customer requirements...">
+                </textarea>
+
+            </div>
+
+        </div>
+
+
+        <div class="modal-actions">
+
+            <button class="btn secondary"
+                    onclick="closeModal('enquiryModal')">
+                Cancel
+            </button>
+
+            <button class="btn primary"
+                    onclick="createEnquiry()">
+                Create Enquiry
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+                       PAGE NAVIGATION
+========================================================= */
+
+const pageNames = {
+
+    dashboard:"Business Overview",
+
+    brain:"Digital Brain",
+
+    market:"Market Intelligence",
+
+    customers:"Customers & Relationships",
+
+    enquiries:"Enquiries",
+
+    pricing:"Pricing & Margin",
+
+    credit:"Credit & Counterparty Risk",
+
+    orders:"Orders",
+
+    procurement:"Procurement & Suppliers",
+
+    stock:"WB1 Stock Control",
+
+    lots:"Lots / Plate Inventory",
+
+    transactions:"Transaction Ledger",
+
+    exceptions:"Exception Watchdog",
+
+    reconciliation:"Parallel-running Reconciliation",
+
+    audit:"Audit Log",
+
+    dispatch:"Fulfilment & Dispatch",
+
+    cash:"Invoicing, Collection & Cash",
+
+    reports:"Reports",
+
+    settings:"Settings"
+
+};
+
+
+function showPage(id,btn){
+
+    document
+        .querySelectorAll(".page")
+        .forEach(page=>{
+            page.classList.remove("active");
+        });
+
+
+    const target =
+        document.getElementById(id);
+
+    if(target){
+        target.classList.add("active");
+    }
+
+
+    document
+        .querySelectorAll(".nav-btn")
+        .forEach(button=>{
+            button.classList.remove("active");
+        });
+
+
+    if(btn){
+        btn.classList.add("active");
+    }
+
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+function showPageById(id){
+
+    document
+        .querySelectorAll(".page")
+        .forEach(page=>{
+            page.classList.remove("active");
+        });
+
+
+    const target =
+        document.getElementById(id);
+
+    if(target){
+        target.classList.add("active");
+    }
+
+
+    document
+        .querySelectorAll(".nav-btn")
+        .forEach(button=>{
+            button.classList.remove("active");
+
+            if(
+                button.getAttribute("onclick") &&
+                button.getAttribute("onclick").includes(
+                    "'" + id + "'"
+                )
+            ){
+                button.classList.add("active");
+            }
+
+        });
+
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =========================================================
+                           MODALS
+========================================================= */
+
+function openModal(id){
+
+    const modal =
+        document.getElementById(id);
+
+    if(modal){
+        modal.classList.add("show");
+    }
+
+}
+
+
+function closeModal(id){
+
+    const modal =
+        document.getElementById(id);
+
+    if(modal){
+        modal.classList.remove("show");
+    }
+
+}
+
+
+/* =========================================================
+                         STOCK ENTRY
+========================================================= */
+
+function weightCheck(){
+
+    const weight =
+        Number(
+            document.getElementById("entryWeight").value
+        );
+
+
+    const warning =
+        document.getElementById("weightWarning");
+
+
+    if(weight > 2500){
+
+        warning.style.display="block";
+
+    }else{
+
+        warning.style.display="none";
+
+    }
+
+}
+
+
+function saveEntry(){
+
+    alert(
+        "Frontend prototype:\\n\\n" +
+        "Entry validated successfully.\\n\\n" +
+        "Backend integration can connect this form to the controlled transaction API."
+    );
+
+
+    closeModal("entryModal");
+
+}
+
+
+/* =========================================================
+                         ENQUIRY
+========================================================= */
+
+function createEnquiry(){
+
+    alert(
+        "Enquiry created successfully.\\n\\n" +
+        "In production this will create the enquiry record and send it into the pricing/qualification workflow."
+    );
+
+    closeModal("enquiryModal");
+
+}
+
+
+/* =========================================================
+                         LOT SEARCH
+========================================================= */
+
+function filterLots(){
+
+    const query =
+        document
+        .getElementById("lotSearch")
+        .value
+        .toLowerCase();
+
+
+    document
+        .querySelectorAll("#lotsTable tbody tr")
+        .forEach(row=>{
+
+            row.style.display =
+                row.innerText
+                .toLowerCase()
+                .includes(query)
+                ? ""
+                : "none";
+
+        });
+
+}
+
+
+/* =========================================================
+                       GLOBAL AI SEARCH
+========================================================= */
+
+function globalSearch(event){
+
+    if(event.key !== "Enter"){
+        return;
+    }
+
+
+    const query =
+        document
+        .getElementById("globalSearch")
+        .value
+        .trim();
+
+
+    if(!query){
+        return;
+    }
+
+
+    showPageById("brain");
+
+
+    addAIMessage(
+        "I received your query: <strong>" +
+        escapeHTML(query) +
+        "</strong><br><br>" +
+        "In the production system I would retrieve the relevant business data, trace the evidence and return an answer with the appropriate authority level."
+    );
+
+
+    document.getElementById("globalSearch").value="";
+
+}
+
+
+/* =========================================================
+                       BRAIN CHAT
+========================================================= */
+
+function sendBrain(event){
+
+    if(event.key === "Enter"){
+        sendBrainButton();
+    }
+
+}
+
+
+function sendBrainButton(){
+
+    const input =
+        document.getElementById("brainInput");
+
+
+    const query =
+        input.value.trim();
+
+
+    if(!query){
+        return;
+    }
+
+
+    const body =
+        document.getElementById("chatBody");
+
+
+    const user =
+        document.createElement("div");
+
+    user.className="message user";
+
+    user.innerHTML =
+        escapeHTML(query);
+
+
+    body.appendChild(user);
+
+
+    input.value="";
+
+
+    setTimeout(()=>{
+
+        const ai =
+            document.createElement("div");
+
+        ai.className="message ai";
+
+        ai.innerHTML =
+            getDemoAIResponse(query);
+
+        body.appendChild(ai);
+
+
+        body.scrollTop =
+            body.scrollHeight;
+
+    },500);
+
+}
+
+
+function addAIMessage(text){
+
+    const body =
+        document.getElementById("chatBody");
+
+
+    const ai =
+        document.createElement("div");
+
+    ai.className="message ai";
+
+    ai.innerHTML=text;
+
+
+    body.appendChild(ai);
+
+
+    body.scrollTop =
+        body.scrollHeight;
+
+}
+
+
+function getDemoAIResponse(query){
+
+    const q =
+        query.toLowerCase();
+
+
+    if(q.includes("stock")){
+
+        return `
+            Current derived stock is
+            <strong>2,060,891 kg</strong>.
+            <br><br>
+            The biggest reconciliation issue is
+            <strong>GR 11 AJ</strong> with a
+            44,439 kg difference.
+            <br><br>
+            <span class="badge amber">Advisory</span>
+        `;
+
+    }
+
+
+    if(q.includes("credit")){
+
+        return `
+            ABC Engineering currently has
+            <strong>₹18.5L exposure</strong>
+            against a ₹15L limit.
+            <br><br>
+            The recommended action is to review the
+            account before releasing further goods.
+            <br><br>
+            <span class="badge red">High Risk</span>
+        `;
+
+    }
+
+
+    if(q.includes("exception") ||
+       q.includes("problem")){
+
+        return `
+            There are currently
+            <strong>83 open stock exceptions</strong>.
+            <br><br>
+            Highest priority:
+            49 purchases without heat/plate
+            traceability keys.
+        `;
+
+    }
+
+
+    return `
+        I would analyze that against the
+        Sambhav business data and WB1 operational
+        records.
+        <br><br>
+        For this prototype, the response is simulated.
+        The production version should return evidence,
+        confidence and authority with every consequential
+        recommendation.
+    `;
+
+}
+
+
+/* =========================================================
+                          HELPERS
+========================================================= */
+
+function escapeHTML(value){
+
+    return value
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+
+function exportData(){
+
+    alert(
+        "Export prototype:\\n\\n" +
+        "This button can later generate CSV/XLSX/PDF reports from the backend."
+    );
+
+}
+
+
+/* =========================================================
+                      CLOSE MODAL OUTSIDE
+========================================================= */
+
+document
+    .querySelectorAll(".modal")
+    .forEach(modal=>{
+
+        modal.addEventListener(
+            "click",
+            function(event){
+
+                if(event.target === modal){
+
+                    modal.classList.remove("show");
+
+                }
+
+            }
+        );
+
+    });
+
+</script>
+
+</body>
+</html>
+```
